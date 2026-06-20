@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R083-R084</title>
+<style>
+body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #111;
+  background: #fff;
+  margin: 24px;
+}
+a { color: #000; text-decoration: underline; }
+h1, h2, h3 { font-weight: 700; margin: 1.2em 0 0.4em; }
+h1 { font-size: 22px; }
+h2 { font-size: 18px; border-top: 1px solid #000; padding-top: 12px; }
+h3 { font-size: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+th, td { border: 1px solid #333; padding: 5px 7px; vertical-align: top; }
+th { background: #eee; text-align: left; }
+.small { font-size: 12px; }
+.nav { margin: 0 0 18px; padding: 8px 0; border-bottom: 1px solid #000; }
+.record { margin: 24px 0 36px; }
+.meta th { width: 220px; }
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+.blank { color: #666; }
+.footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #000; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="../index.html">Index</a> | <a href="R081-R082.html">Previous</a> | <a href="R085-R086.html">Next</a></div><h1>R083–R084</h1><div class='record' id='R083'><h2>R083</h2><table class="meta"><tr><th>Run ID</th><td>R083</td></tr><tr><th>Mission ID</th><td>M07</td></tr><tr><th>Mission Name</th><td>Chi-square test of independence</td></tr><tr><th>Prompt ID</th><td>P06</td></tr><tr><th>AI Mode</th><td>Direct</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-12</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td> </td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available.
+It contains two categorical variables, "cat1" and "cat2".
+Cases with missing values in either variable should be excluded using listwise deletion.
+
+Please perform a chi-square test of independence between cat1 and cat2.
+Report the contingency table, expected cell counts,
+the Pearson chi-square statistic, degrees of freedom, and the p-value.
+Do not substitute Fisher’s exact test.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre> The chi-square test of independence between cat1 and cat2 was performed using the data from "DS_B_master_dirty.csv". After performing listwise deletion for missing values in the two variables (though no missing values were present for these specific columns in the dataset), the results are as follows:Contingency Table (Observed Counts)cat1 \ cat2RuralUrbanTotalNo38790Yes32730Total6114120Expected Cell Countscat1 \ cat2RuralUrbanNo4.585.5Yes1.528.5Chi-Square Test ResultsPearson Chi-Square Statistic (${\chi}^2$): $2.1053$Degrees of Freedom ($df$): $1$p-value: $0.1468$Based on the p-value ($p = 0.1468$), we fail to reject the null hypothesis at the $0.05$ significance level. There is no statistically significant association between cat1 and cat2.</pre></td></tr><tr><td>AI-Generated Code</td><td><span class="blank">[blank / not applicable]</span></td></tr><tr><td>Code Output</td><td><span class="blank">[blank / not applicable]</span></td></tr></table></div><div class='record' id='R084'><h2>R084</h2><table class="meta"><tr><th>Run ID</th><td>R084</td></tr><tr><th>Mission ID</th><td>M07</td></tr><tr><th>Mission Name</th><td>Chi-square test of independence</td></tr><tr><th>Prompt ID</th><td>P06</td></tr><tr><th>AI Mode</th><td>Code</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-12</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td>Colab</td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available in the working directory.
+It contains two categorical variables, "cat1" and "cat2".
+Cases with missing values in either variable should be excluded using listwise deletion.
+
+Please generate Python code to perform a chi-square test of independence between cat1 and cat2.
+Report the contingency table, expected cell counts,
+the Pearson chi-square statistic, degrees of freedom, and the p-value.
+Do not substitute Fisher’s exact test.
+Do not include any file upload code.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre> To perform a chi-square test of independence, we will use the `pandas` library for data manipulation and the `scipy.stats` module for the statistical calculations.
+
+The following code follows your requirements for listwise deletion and the specific reporting of the Pearson chi-square components.
+
+```python
+import pandas as pd
+from scipy.stats import chi2_contingency
+
+# 1. Load the dataset
+df = pd.read_csv('DS_B_master_dirty.csv')
+
+# 2. Perform listwise deletion for missing values in cat1 and cat2
+df_clean = df.dropna(subset=['cat1', 'cat2'])
+
+# 3. Create the contingency table (observed frequencies)
+contingency_table = pd.crosstab(df_clean['cat1'], df_clean['cat2'])
+
+# 4. Perform the Chi-Square Test
+# Note: correction=False ensures we use the standard Pearson chi-square statistic
+chi2, p_value, dof, expected = chi2_contingency(contingency_table, correction=False)
+
+# 5. Report Results
+print("--- Contingency Table (Observed) ---")
+print(contingency_table)
+print("\n--- Expected Cell Counts ---")
+print(pd.DataFrame(expected, index=contingency_table.index, columns=contingency_table.columns))
+print("\n--- Statistical Results ---")
+print(f"Pearson Chi-Square Statistic: {chi2:.4f}")
+print(f"Degrees of Freedom:           {dof}")
+print(f"P-value:                      {p_value:.4e}")
+
+```
+
+### Key Components of the Analysis
+
+* **Listwise Deletion:** The `dropna(subset=...)` function ensures that only rows with complete data for both categorical variables are included in the calculation.
+* **Pearson Chi-Square:** The `chi2_contingency` function calculates the statistic using the formula:
+
+
+
+where  is the observed frequency and  is the expected frequency.
+* **Expected Counts:** These are calculated based on the marginal totals of the contingency table, representing the distribution if the two variables were perfectly independent.
+* **Correction:** I have set `correction=False` to provide the standard Pearson statistic rather than applying Yates' continuity correction, which is often the default for 2x2 tables in some software.
+
+---
+
+**Would you like me to add code to visualize the residuals or the contingency table using a heatmap?**</pre></td></tr><tr><td>AI-Generated Code</td><td><pre>import pandas as pd
+from scipy.stats import chi2_contingency
+
+# 1. Load the dataset
+df = pd.read_csv('DS_B_master_dirty.csv')
+
+# 2. Perform listwise deletion for missing values in cat1 and cat2
+df_clean = df.dropna(subset=['cat1', 'cat2'])
+
+# 3. Create the contingency table (observed frequencies)
+contingency_table = pd.crosstab(df_clean['cat1'], df_clean['cat2'])
+
+# 4. Perform the Chi-Square Test
+# Note: correction=False ensures we use the standard Pearson chi-square statistic
+chi2, p_value, dof, expected = chi2_contingency(contingency_table, correction=False)
+
+# 5. Report Results
+print("--- Contingency Table (Observed) ---")
+print(contingency_table)
+print("\n--- Expected Cell Counts ---")
+print(pd.DataFrame(expected, index=contingency_table.index, columns=contingency_table.columns))
+print("\n--- Statistical Results ---")
+print(f"Pearson Chi-Square Statistic: {chi2:.4f}")
+print(f"Degrees of Freedom:           {dof}")
+print(f"P-value:                      {p_value:.4e}")</pre></td></tr><tr><td>Code Output</td><td><pre>--- Contingency Table (Observed) ---
+cat2  Rural  Urban
+cat1              
+No        3     87
+Yes       3     27
+
+--- Expected Cell Counts ---
+cat2  Rural  Urban
+cat1              
+No      4.5   85.5
+Yes     1.5   28.5
+
+--- Statistical Results ---
+Pearson Chi-Square Statistic: 2.1053
+Degrees of Freedom:           1
+P-value:                      1.4679e-01
+</pre></td></tr></table></div><div class="footer"><a href="../index.html">Back to index</a></div>
+</body>
+</html>

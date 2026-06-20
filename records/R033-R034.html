@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R033-R034</title>
+<style>
+body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #111;
+  background: #fff;
+  margin: 24px;
+}
+a { color: #000; text-decoration: underline; }
+h1, h2, h3 { font-weight: 700; margin: 1.2em 0 0.4em; }
+h1 { font-size: 22px; }
+h2 { font-size: 18px; border-top: 1px solid #000; padding-top: 12px; }
+h3 { font-size: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+th, td { border: 1px solid #333; padding: 5px 7px; vertical-align: top; }
+th { background: #eee; text-align: left; }
+.small { font-size: 12px; }
+.nav { margin: 0 0 18px; padding: 8px 0; border-bottom: 1px solid #000; }
+.record { margin: 24px 0 36px; }
+.meta th { width: 220px; }
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+.blank { color: #666; }
+.footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #000; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="../index.html">Index</a> | <a href="R031-R032.html">Previous</a> | <a href="R035-R036.html">Next</a></div><h1>R033–R034</h1><div class='record' id='R033'><h2>R033</h2><table class="meta"><tr><th>Run ID</th><td>R033</td></tr><tr><th>Mission ID</th><td>M03</td></tr><tr><th>Mission Name</th><td>Median</td></tr><tr><th>Prompt ID</th><td>P05</td></tr><tr><th>AI Mode</th><td>Direct</td></tr><tr><th>Dataset</th><td>DS_A</td></tr><tr><th>Run Date</th><td>2026-01-04</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td> </td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_A_scores_dirty.csv" is already available.
+It contains student scores in a column named "score".
+Missing values are coded as blank cells or -99.
+
+Please calculate the median based on valid observations only.
+Report both the median and the number of valid cases (N), rounded to three decimal places.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre>Based on the analysis of the dataset DS_A_scores_dirty.csv, the results for the valid observations (excluding blank cells and the -99 placeholder) are as follows:Median Score: $73.500$Number of Valid Cases (N): $92.000$</pre></td></tr><tr><td>AI-Generated Code</td><td><span class="blank">[blank / not applicable]</span></td></tr><tr><td>Code Output</td><td><span class="blank">[blank / not applicable]</span></td></tr></table></div><div class='record' id='R034'><h2>R034</h2><table class="meta"><tr><th>Run ID</th><td>R034</td></tr><tr><th>Mission ID</th><td>M03</td></tr><tr><th>Mission Name</th><td>Median</td></tr><tr><th>Prompt ID</th><td>P05</td></tr><tr><th>AI Mode</th><td>Code</td></tr><tr><th>Dataset</th><td>DS_A</td></tr><tr><th>Run Date</th><td>2026-01-04</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td>Colab</td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_A_scores_dirty.csv" is already available in the working directory.
+It contains student scores in a column named "score".
+Missing values are coded as blank cells or -99.
+
+Please generate Python code to calculate the median based on valid observations only.
+Report both the median and the number of valid cases (N), rounded to three decimal places.
+Do not include any file upload code.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre>To calculate the median and the count of valid observations, we need to treat both blank cells and the specific placeholder `-99` as missing data.
+
+The following Python code uses the `pandas` library to handle the data loading, cleaning, and statistical calculation.
+
+```python
+import pandas as pd
+import numpy as np
+
+# Load the dataset
+df = pd.read_csv('DS_A_scores_dirty.csv')
+
+# Convert the 'score' column to numeric, forcing errors to NaN (handles blanks)
+df['score'] = pd.to_numeric(df['score'], errors='coerce')
+
+# Replace the specific missing value code -99 with NaN
+df['score'] = df['score'].replace(-99, np.nan)
+
+# Drop NaN values to keep only valid observations
+valid_scores = df['score'].dropna()
+
+# Calculate statistics
+median_score = valid_scores.median()
+n_valid = len(valid_scores)
+
+# Report results
+print(f"Median: {median_score:.3f}")
+print(f"Number of valid cases (N): {n_valid}")
+
+```
+
+### Explanation of Steps:
+
+* **`pd.to_numeric(..., errors='coerce')`**: This ensures that any non-numeric strings or empty spaces in the "score" column are converted to `NaN` (Not a Number).
+* **`.replace(-99, np.nan)`**: This explicitly targets the custom missing value code used in your dataset so it doesn't skew the median.
+* **`.dropna()`**: This removes all null values, ensuring the final calculations are based strictly on "valid observations."
+* **Formatting**: The `:.3f` string formatter ensures the output meets your requirement of three decimal places.
+
+---
+
+**Would you like me to extend this code to include other descriptive statistics, such as the mean or standard deviation?**</pre></td></tr><tr><td>AI-Generated Code</td><td><pre>import pandas as pd
+import numpy as np
+
+# Load the dataset
+df = pd.read_csv('DS_A_scores_dirty.csv')
+
+# Convert the 'score' column to numeric, forcing errors to NaN (handles blanks)
+df['score'] = pd.to_numeric(df['score'], errors='coerce')
+
+# Replace the specific missing value code -99 with NaN
+df['score'] = df['score'].replace(-99, np.nan)
+
+# Drop NaN values to keep only valid observations
+valid_scores = df['score'].dropna()
+
+# Calculate statistics
+median_score = valid_scores.median()
+n_valid = len(valid_scores)
+
+# Report results
+print(f"Median: {median_score:.3f}")
+print(f"Number of valid cases (N): {n_valid}")</pre></td></tr><tr><td>Code Output</td><td><pre>Median: 73.500
+Number of valid cases (N): 92
+</pre></td></tr></table></div><div class="footer"><a href="../index.html">Back to index</a></div>
+</body>
+</html>

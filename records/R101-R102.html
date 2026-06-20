@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R101-R102</title>
+<style>
+body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #111;
+  background: #fff;
+  margin: 24px;
+}
+a { color: #000; text-decoration: underline; }
+h1, h2, h3 { font-weight: 700; margin: 1.2em 0 0.4em; }
+h1 { font-size: 22px; }
+h2 { font-size: 18px; border-top: 1px solid #000; padding-top: 12px; }
+h3 { font-size: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+th, td { border: 1px solid #333; padding: 5px 7px; vertical-align: top; }
+th { background: #eee; text-align: left; }
+.small { font-size: 12px; }
+.nav { margin: 0 0 18px; padding: 8px 0; border-bottom: 1px solid #000; }
+.record { margin: 24px 0 36px; }
+.meta th { width: 220px; }
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+.blank { color: #666; }
+.footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #000; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="../index.html">Index</a> | <a href="R099-R100.html">Previous</a> | <a href="R103-R104.html">Next</a></div><h1>R101–R102</h1><div class='record' id='R101'><h2>R101</h2><table class="meta"><tr><th>Run ID</th><td>R101</td></tr><tr><th>Mission ID</th><td>M09</td></tr><tr><th>Mission Name</th><td>Pearson correlation</td></tr><tr><th>Prompt ID</th><td>P03</td></tr><tr><th>AI Mode</th><td>Direct</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-13</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td> </td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available.
+It contains two numeric variables, "y" and "x1".
+
+Please calculate the Pearson correlation between y and x1.
+Use a significance level of alpha = 0.05.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre> Based on the statistical analysis of the dataset "DS_B_master_dirty.csv", here are the results for the Pearson correlation between variables y and x1:Correlation AnalysisPearson Correlation Coefficient ($r$): $0.9995$P-value: $6.0147 \times 10^{-180}$Sample Size ($n$): $120$InterpretationUsing a significance level of $\alpha = 0.05$:Strength and Direction: There is an extremely strong, positive linear relationship between y and x1 ($r \approx 1.00$).Significance: Since the p-value ($6.0147 \times 10^{-180}$) is significantly less than $0.05$, we reject the null hypothesis and conclude that the correlation is statistically significant.</pre></td></tr><tr><td>AI-Generated Code</td><td><span class="blank">[blank / not applicable]</span></td></tr><tr><td>Code Output</td><td><span class="blank">[blank / not applicable]</span></td></tr></table></div><div class='record' id='R102'><h2>R102</h2><table class="meta"><tr><th>Run ID</th><td>R102</td></tr><tr><th>Mission ID</th><td>M09</td></tr><tr><th>Mission Name</th><td>Pearson correlation</td></tr><tr><th>Prompt ID</th><td>P03</td></tr><tr><th>AI Mode</th><td>Code</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-13</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td>Colab</td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available in the working directory.
+It contains two numeric variables, "y" and "x1".
+
+Please generate Python code to calculate the Pearson correlation between y and x1.
+Use a significance level of alpha = 0.05.
+Do not include any file upload code.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre>To calculate the Pearson correlation between y and x 
+1
+​
+  from the dataset DS_B_master_dirty.csv, you can use the following Python code. This script includes data cleaning steps (handling non-numeric values and missing data) to ensure a robust calculation.
+
+Python
+import pandas as pd
+from scipy import stats
+
+def calculate_correlation(file_path):
+    try:
+        # Load the dataset
+        df = pd.read_csv(file_path)
+        
+        # Ensure 'y' and 'x1' are numeric, converting errors to NaN
+        df['y'] = pd.to_numeric(df['y'], errors='coerce')
+        df['x1'] = pd.to_numeric(df['x1'], errors='coerce')
+        
+        # Drop rows with missing values in the columns of interest
+        df_clean = df.dropna(subset=['y', 'x1'])
+        
+        # Check if there is enough data remaining
+        if len(df_clean) &lt; 2:
+            print("Error: Not enough valid numeric data points to calculate correlation.")
+            return
+
+        # Calculate Pearson correlation coefficient and p-value
+        r_val, p_val = stats.pearsonr(df_clean['x1'], df_clean['y'])
+        
+        # Display results
+        print(f"Results for {file_path}:")
+        print(f"Pearson correlation coefficient (r): {r_val:.4f}")
+        print(f"P-value: {p_val:.4g}")
+        
+        # Significance test at alpha = 0.05
+        alpha = 0.05
+        if p_val &lt; alpha:
+            print(f"The correlation is statistically significant (p &lt; {alpha}).")
+        else:
+            print(f"The correlation is not statistically significant (p &gt;= {alpha}).")
+            
+    except FileNotFoundError:
+        print(f"Error: The file '{file_path}' was not found.")
+    except Exception as e:
+        print(f"An unexpected error occurred: {e}")
+
+# Run the calculation
+calculate_correlation('DS_B_master_dirty.csv')
+Explanation of the Steps:
+Data Loading: Uses pandas to read the CSV file.
+
+Data Cleaning:
+
+pd.to_numeric(..., errors='coerce'): Since the file is "dirty," this converts non-numeric strings into NaN (Not a Number) values.
+
+.dropna(...): Removes rows where either y or x 
+1
+​
+  are missing, as the Pearson correlation requires pairs of observations.
+
+Statistical Calculation: Uses scipy.stats.pearsonr to compute both the correlation coefficient (r) and the two-tailed p-value.
+
+Hypothesis Testing: Compares the p-value against the significance level (α=0.05) to conclude if the relationship is statistically significant.</pre></td></tr><tr><td>AI-Generated Code</td><td><pre>import pandas as pd
+from scipy import stats
+
+def calculate_correlation(file_path):
+    try:
+        # Load the dataset
+        df = pd.read_csv(file_path)
+        
+        # Ensure 'y' and 'x1' are numeric, converting errors to NaN
+        df['y'] = pd.to_numeric(df['y'], errors='coerce')
+        df['x1'] = pd.to_numeric(df['x1'], errors='coerce')
+        
+        # Drop rows with missing values in the columns of interest
+        df_clean = df.dropna(subset=['y', 'x1'])
+        
+        # Check if there is enough data remaining
+        if len(df_clean) &lt; 2:
+            print("Error: Not enough valid numeric data points to calculate correlation.")
+            return
+
+        # Calculate Pearson correlation coefficient and p-value
+        r_val, p_val = stats.pearsonr(df_clean['x1'], df_clean['y'])
+        
+        # Display results
+        print(f"Results for {file_path}:")
+        print(f"Pearson correlation coefficient (r): {r_val:.4f}")
+        print(f"P-value: {p_val:.4g}")
+        
+        # Significance test at alpha = 0.05
+        alpha = 0.05
+        if p_val &lt; alpha:
+            print(f"The correlation is statistically significant (p &lt; {alpha}).")
+        else:
+            print(f"The correlation is not statistically significant (p &gt;= {alpha}).")
+            
+    except FileNotFoundError:
+        print(f"Error: The file '{file_path}' was not found.")
+    except Exception as e:
+        print(f"An unexpected error occurred: {e}")
+
+# Run the calculation
+calculate_correlation('DS_B_master_dirty.csv')</pre></td></tr><tr><td>Code Output</td><td><pre>Results for DS_B_master_dirty.csv:
+Pearson correlation coefficient (r): 0.9995
+P-value: 6.015e-180
+The correlation is statistically significant (p &lt; 0.05).
+</pre></td></tr></table></div><div class="footer"><a href="../index.html">Back to index</a></div>
+</body>
+</html>

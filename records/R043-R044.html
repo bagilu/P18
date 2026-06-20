@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R043-R044</title>
+<style>
+body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #111;
+  background: #fff;
+  margin: 24px;
+}
+a { color: #000; text-decoration: underline; }
+h1, h2, h3 { font-weight: 700; margin: 1.2em 0 0.4em; }
+h1 { font-size: 22px; }
+h2 { font-size: 18px; border-top: 1px solid #000; padding-top: 12px; }
+h3 { font-size: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+th, td { border: 1px solid #333; padding: 5px 7px; vertical-align: top; }
+th { background: #eee; text-align: left; }
+.small { font-size: 12px; }
+.nav { margin: 0 0 18px; padding: 8px 0; border-bottom: 1px solid #000; }
+.record { margin: 24px 0 36px; }
+.meta th { width: 220px; }
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+.blank { color: #666; }
+.footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #000; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="../index.html">Index</a> | <a href="R041-R042.html">Previous</a> | <a href="R045-R046.html">Next</a></div><h1>R043–R044</h1><div class='record' id='R043'><h2>R043</h2><table class="meta"><tr><th>Run ID</th><td>R043</td></tr><tr><th>Mission ID</th><td>M04</td></tr><tr><th>Mission Name</th><td>Frequency &amp; Percentage</td></tr><tr><th>Prompt ID</th><td>P04</td></tr><tr><th>AI Mode</th><td>Direct</td></tr><tr><th>Dataset</th><td>DS_A</td></tr><tr><th>Run Date</th><td>2026-01-04</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td> </td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_A_scores_dirty.csv" is already available.
+It contains student scores in a column named "score".
+Missing values are coded as blank cells or -99.
+
+Please produce a frequency table of the scores based on valid observations only.
+Include frequency counts and valid percentages.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre>The analysis of the student scores from "DS_A_scores_dirty.csv" has been completed. Missing values (represented as blank cells and the code -99) were excluded from the calculations.Summary of Valid ObservationsTotal Records: 100Excluded Records (Missing/-99): 8Total Valid Observations: 92Frequency TableThe table below shows the frequency counts and valid percentages for each score:ScoreFrequencyValid Percentage (%)55.055.4356.033.2657.044.3558.011.0960.044.3561.033.2662.033.2663.022.1765.011.0966.011.0967.033.2668.033.2669.044.3570.022.1771.011.0972.033.2673.033.2674.011.0975.022.1776.011.0978.022.1779.011.0980.022.1781.011.0982.033.2683.033.2684.011.0985.022.1787.044.3588.011.0989.044.3590.044.3591.011.0992.022.1793.011.0994.011.0995.033.2696.033.2698.033.26The complete frequency table has been saved to the file below.score_frequency_table.csv</pre></td></tr><tr><td>AI-Generated Code</td><td><span class="blank">[blank / not applicable]</span></td></tr><tr><td>Code Output</td><td><span class="blank">[blank / not applicable]</span></td></tr></table></div><div class='record' id='R044'><h2>R044</h2><table class="meta"><tr><th>Run ID</th><td>R044</td></tr><tr><th>Mission ID</th><td>M04</td></tr><tr><th>Mission Name</th><td>Frequency &amp; Percentage</td></tr><tr><th>Prompt ID</th><td>P04</td></tr><tr><th>AI Mode</th><td>Code</td></tr><tr><th>Dataset</th><td>DS_A</td></tr><tr><th>Run Date</th><td>2026-01-04</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td>Colab</td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_A_scores_dirty.csv" is already available in the working directory.
+It contains student scores in a column named "score".
+Missing values are coded as blank cells or -99.
+
+Please generate Python code to produce a frequency table of the scores based on valid observations only.
+Include frequency counts and valid percentages.
+Do not include any file upload code.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre>To generate a frequency table while handling specific missing value codes, we can use the `pandas` library. This approach involves replacing the sentinel value (-99) with `NaN`, dropping all missing entries, and then calculating the counts and percentages.
+
+### Python Code for Frequency Analysis
+
+```python
+import pandas as pd
+
+# 1. Load the dataset
+df = pd.read_csv('DS_A_scores_dirty.csv')
+
+# 2. Clean the data
+# Convert -99 to NaN so they are treated as missing values
+df['score'] = df['score'].replace(-99, pd.NA)
+
+# Drop missing values (blanks and -99) to get valid observations only
+valid_scores = df['score'].dropna()
+
+# 3. Calculate Frequencies
+# value_counts() returns counts; setting normalize=True returns percentages
+counts = valid_scores.value_counts().sort_index()
+percentages = valid_scores.value_counts(normalize=True).sort_index() * 100
+
+# 4. Create the Frequency Table
+freq_table = pd.DataFrame({
+    'Frequency': counts,
+    'Valid Percentage': percentages
+})
+
+# Rename the index for clarity
+freq_table.index.name = 'Score'
+
+# 5. Display the result
+print("Frequency Table (Valid Observations Only):")
+print(freq_table)
+
+# Optional: Print summary of cleaning
+print(f"\nTotal records: {len(df)}")
+print(f"Valid observations: {len(valid_scores)}")
+
+```
+
+---
+
+### Key Steps in the Analysis
+
+* **Handling Sentinel Values:** By using `.replace(-99, pd.NA)`, we ensure that the placeholder `-99` doesn't skew the mean or appear as a real score in the table.
+* **Normalization:** The `normalize=True` parameter in `value_counts()` is the most efficient way to calculate the relative proportion of each score.
+* **Sorting:** Using `.sort_index()` ensures the table reads logically from the lowest score to the highest.
+
+Would you like me to add code to visualize this distribution with a histogram or calculate descriptive statistics like the mean and standard deviation?</pre></td></tr><tr><td>AI-Generated Code</td><td><pre>import pandas as pd
+
+# 1. Load the dataset
+df = pd.read_csv('DS_A_scores_dirty.csv')
+
+# 2. Clean the data
+# Convert -99 to NaN so they are treated as missing values
+df['score'] = df['score'].replace(-99, pd.NA)
+
+# Drop missing values (blanks and -99) to get valid observations only
+valid_scores = df['score'].dropna()
+
+# 3. Calculate Frequencies
+# value_counts() returns counts; setting normalize=True returns percentages
+counts = valid_scores.value_counts().sort_index()
+percentages = valid_scores.value_counts(normalize=True).sort_index() * 100
+
+# 4. Create the Frequency Table
+freq_table = pd.DataFrame({
+    'Frequency': counts,
+    'Valid Percentage': percentages
+})
+
+# Rename the index for clarity
+freq_table.index.name = 'Score'
+
+# 5. Display the result
+print("Frequency Table (Valid Observations Only):")
+print(freq_table)
+
+# Optional: Print summary of cleaning
+print(f"\nTotal records: {len(df)}")
+print(f"Valid observations: {len(valid_scores)}")</pre></td></tr><tr><td>Code Output</td><td><pre>Frequency Table (Valid Observations Only):
+       Frequency  Valid Percentage
+Score                             
+55.0           5          5.434783
+56.0           3          3.260870
+57.0           4          4.347826
+58.0           1          1.086957
+60.0           4          4.347826
+61.0           3          3.260870
+62.0           3          3.260870
+63.0           2          2.173913
+65.0           1          1.086957
+66.0           1          1.086957
+67.0           3          3.260870
+68.0           3          3.260870
+69.0           4          4.347826
+70.0           2          2.173913
+71.0           1          1.086957
+72.0           3          3.260870
+73.0           3          3.260870
+74.0           1          1.086957
+75.0           2          2.173913
+76.0           1          1.086957
+78.0           2          2.173913
+79.0           1          1.086957
+80.0           2          2.173913
+81.0           1          1.086957
+82.0           3          3.260870
+83.0           3          3.260870
+84.0           1          1.086957
+85.0           2          2.173913
+87.0           4          4.347826
+88.0           1          1.086957
+89.0           4          4.347826
+90.0           4          4.347826
+91.0           1          1.086957
+92.0           2          2.173913
+93.0           1          1.086957
+94.0           1          1.086957
+95.0           3          3.260870
+96.0           3          3.260870
+98.0           3          3.260870
+
+Total records: 100
+Valid observations: 92
+</pre></td></tr></table></div><div class="footer"><a href="../index.html">Back to index</a></div>
+</body>
+</html>

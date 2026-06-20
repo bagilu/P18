@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R093-R094</title>
+<style>
+body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #111;
+  background: #fff;
+  margin: 24px;
+}
+a { color: #000; text-decoration: underline; }
+h1, h2, h3 { font-weight: 700; margin: 1.2em 0 0.4em; }
+h1 { font-size: 22px; }
+h2 { font-size: 18px; border-top: 1px solid #000; padding-top: 12px; }
+h3 { font-size: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+th, td { border: 1px solid #333; padding: 5px 7px; vertical-align: top; }
+th { background: #eee; text-align: left; }
+.small { font-size: 12px; }
+.nav { margin: 0 0 18px; padding: 8px 0; border-bottom: 1px solid #000; }
+.record { margin: 24px 0 36px; }
+.meta th { width: 220px; }
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+.blank { color: #666; }
+.footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #000; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="../index.html">Index</a> | <a href="R091-R092.html">Previous</a> | <a href="R095-R096.html">Next</a></div><h1>R093–R094</h1><div class='record' id='R093'><h2>R093</h2><table class="meta"><tr><th>Run ID</th><td>R093</td></tr><tr><th>Mission ID</th><td>M08</td></tr><tr><th>Mission Name</th><td>One-way ANOVA</td></tr><tr><th>Prompt ID</th><td>P05</td></tr><tr><th>AI Mode</th><td>Direct</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-12</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td> </td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available.
+It contains a numeric variable "y" and a categorical variable "group3" with three groups (A, B, C).
+
+Please perform a one-way ANOVA comparing the three groups.
+Report the mean, standard deviation, and sample size (N) for each group,
+as well as the F statistic, degrees of freedom, and p-value.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre> The one-way ANOVA was performed to compare the variable $y$ across the three groups in group3 (A, B, and C).Descriptive StatisticsThe table below summarizes the mean, standard deviation (SD), and sample size ($N$) for each group:group3MeanStandard DeviationNA$73.75$$6.41$$20$B$74.85$$2.54$$20$C$118.26$$22.13$$80$One-Way ANOVA ResultsThe results of the ANOVA indicate a statistically significant difference between the group means.F statistic: $F = 76.19$Degrees of Freedom: $df_{between} = 2$, $df_{within} = 117$p-value: $p &lt; 0.001$ (specifically $6.48 \times 10^{-22}$)Given that the p-value is significantly less than $0.05$, we reject the null hypothesis and conclude that there are significant differences in the mean of $y$ among the three groups.</pre></td></tr><tr><td>AI-Generated Code</td><td><span class="blank">[blank / not applicable]</span></td></tr><tr><td>Code Output</td><td><span class="blank">[blank / not applicable]</span></td></tr></table></div><div class='record' id='R094'><h2>R094</h2><table class="meta"><tr><th>Run ID</th><td>R094</td></tr><tr><th>Mission ID</th><td>M08</td></tr><tr><th>Mission Name</th><td>One-way ANOVA</td></tr><tr><th>Prompt ID</th><td>P05</td></tr><tr><th>AI Mode</th><td>Code</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-12</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td>Colab</td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available in the working directory.
+It contains a numeric variable "y" and a categorical variable "group3" with three groups (A, B, C).
+
+Please generate Python code to perform a one-way ANOVA comparing the three groups.
+Report the mean, standard deviation, and sample size (N) for each group,
+as well as the F statistic, degrees of freedom, and p-value.
+Do not include any file upload code.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre> To perform a one-way ANOVA in Python, the most efficient approach is using `pandas` for data manipulation and `scipy.stats` or `statsmodels` for the statistical test.
+
+The following code calculates the descriptive statistics for each group and then performs the ANOVA to determine if there are statistically significant differences between the means of groups A, B, and C.
+
+```python
+import pandas as pd
+from scipy import stats
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Load the dataset
+df = pd.read_csv('DS_B_master_dirty.csv')
+
+# 1. Calculate Descriptive Statistics
+desc_stats = df.groupby('group3')['y'].agg(['mean', 'std', 'count']).rename(columns={'count': 'N'})
+
+print("--- Descriptive Statistics ---")
+print(desc_stats)
+print("\n")
+
+# 2. Perform One-Way ANOVA
+# We'll use statsmodels for a detailed output including Degrees of Freedom
+model = ols('y ~ C(group3)', data=df).fit()
+anova_table = sm.stats.anova_lm(model, typ=2)
+
+# Extracting specific values for the report
+f_stat = anova_table['F'][0]
+p_value = anova_table['PR(&gt;F)'][0]
+df_between = anova_table['df'][0]
+df_within = anova_table['df'][1]
+
+print("--- ANOVA Results ---")
+print(f"F-statistic: {f_stat:.4f}")
+print(f"Degrees of Freedom: (between={df_between}, within={df_within})")
+print(f"p-value:     {p_value:.4e}")
+
+# Interpretation
+alpha = 0.05
+if p_value &lt; alpha:
+    print("\nResult: Statistically significant (reject H0)")
+else:
+    print("\nResult: Not statistically significant (fail to reject H0)")
+
+```
+
+### Key Components of the Output
+
+* **Group Statistics:** The table will show the average value (), the spread of data (), and the number of observations () for categories A, B, and C.
+* **F-Statistic:** This represents the ratio of variance between the groups to the variance within the groups.
+* **Degrees of Freedom ():** * **Between groups:**  (where  is the number of groups).
+* **Within groups:**  (where  is the total sample size).
+
+
+* **P-value:** If this value is less than your significance level (typically 0.05), it indicates that at least one group mean is significantly different from the others.
+
+---
+
+Would you like me to add code to check the ANOVA assumptions, such as **Levene's test** for homogeneity of variance or a **Q-Q plot** for normality?</pre></td></tr><tr><td>AI-Generated Code</td><td><pre>import pandas as pd
+from scipy import stats
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+
+# Load the dataset
+df = pd.read_csv('DS_B_master_dirty.csv')
+
+# 1. Calculate Descriptive Statistics
+desc_stats = df.groupby('group3')['y'].agg(['mean', 'std', 'count']).rename(columns={'count': 'N'})
+
+print("--- Descriptive Statistics ---")
+print(desc_stats)
+print("\n")
+
+# 2. Perform One-Way ANOVA
+# We'll use statsmodels for a detailed output including Degrees of Freedom
+model = ols('y ~ C(group3)', data=df).fit()
+anova_table = sm.stats.anova_lm(model, typ=2)
+
+# Extracting specific values for the report
+f_stat = anova_table['F'][0]
+p_value = anova_table['PR(&gt;F)'][0]
+df_between = anova_table['df'][0]
+df_within = anova_table['df'][1]
+
+print("--- ANOVA Results ---")
+print(f"F-statistic: {f_stat:.4f}")
+print(f"Degrees of Freedom: (between={df_between}, within={df_within})")
+print(f"p-value:     {p_value:.4e}")
+
+# Interpretation
+alpha = 0.05
+if p_value &lt; alpha:
+    print("\nResult: Statistically significant (reject H0)")
+else:
+    print("\nResult: Not statistically significant (fail to reject H0)")</pre></td></tr><tr><td>Code Output</td><td><pre>--- Descriptive Statistics ---
+            mean        std   N
+group3                         
+A        73.7500   6.406206  20
+B        74.8500   2.539685  20
+C       118.2625  22.126646  80
+
+
+--- ANOVA Results ---
+F-statistic: 76.1935
+Degrees of Freedom: (between=2.0, within=117.0)
+p-value:     6.4840e-22
+
+Result: Statistically significant (reject H0)
+/tmp/ipython-input-962969538.py:22: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  f_stat = anova_table['F'][0]
+/tmp/ipython-input-962969538.py:23: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  p_value = anova_table['PR(&gt;F)'][0]
+/tmp/ipython-input-962969538.py:24: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  df_between = anova_table['df'][0]
+/tmp/ipython-input-962969538.py:25: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  df_within = anova_table['df'][1]
+</pre></td></tr></table></div><div class="footer"><a href="../index.html">Back to index</a></div>
+</body>
+</html>

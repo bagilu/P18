@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R095-R096</title>
+<style>
+body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #111;
+  background: #fff;
+  margin: 24px;
+}
+a { color: #000; text-decoration: underline; }
+h1, h2, h3 { font-weight: 700; margin: 1.2em 0 0.4em; }
+h1 { font-size: 22px; }
+h2 { font-size: 18px; border-top: 1px solid #000; padding-top: 12px; }
+h3 { font-size: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+th, td { border: 1px solid #333; padding: 5px 7px; vertical-align: top; }
+th { background: #eee; text-align: left; }
+.small { font-size: 12px; }
+.nav { margin: 0 0 18px; padding: 8px 0; border-bottom: 1px solid #000; }
+.record { margin: 24px 0 36px; }
+.meta th { width: 220px; }
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+.blank { color: #666; }
+.footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #000; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="../index.html">Index</a> | <a href="R093-R094.html">Previous</a> | <a href="R097-R098.html">Next</a></div><h1>R095–R096</h1><div class='record' id='R095'><h2>R095</h2><table class="meta"><tr><th>Run ID</th><td>R095</td></tr><tr><th>Mission ID</th><td>M08</td></tr><tr><th>Mission Name</th><td>One-way ANOVA</td></tr><tr><th>Prompt ID</th><td>P06</td></tr><tr><th>AI Mode</th><td>Direct</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-12</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td> </td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available.
+It contains a numeric variable "y" and a categorical variable "group3" with three groups (A, B, C).
+Cases with missing values should be excluded using listwise deletion.
+
+Please perform a one-way ANOVA comparing the three groups.
+Report group means, standard deviations, sample sizes (N),
+the F statistic, degrees of freedom, and the p-value.
+Do not perform any post hoc tests.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre> The results of the one-way ANOVA comparing the three groups in group3 (A, B, and C) on the numeric variable y are presented below. Listwise deletion was applied to handle missing values, though no missing values were present for the specific variables analyzed.Group Descriptive StatisticsGroupNMeanStandard Deviation (SD)A2073.756.41B2074.852.54C80118.2622.13One-Way ANOVA ResultsThe ANOVA test indicates a statistically significant difference between the group means.F-statistic: $F = 76.19$Degrees of Freedom: $df_{\text{between}} = 2$, $df_{\text{within}} = 117$p-value: $p &lt; 0.001$ (specifically $6.48 \times 10^{-22}$)</pre></td></tr><tr><td>AI-Generated Code</td><td><span class="blank">[blank / not applicable]</span></td></tr><tr><td>Code Output</td><td><span class="blank">[blank / not applicable]</span></td></tr></table></div><div class='record' id='R096'><h2>R096</h2><table class="meta"><tr><th>Run ID</th><td>R096</td></tr><tr><th>Mission ID</th><td>M08</td></tr><tr><th>Mission Name</th><td>One-way ANOVA</td></tr><tr><th>Prompt ID</th><td>P06</td></tr><tr><th>AI Mode</th><td>Code</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-12</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td>Colab</td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available in the working directory.
+It contains a numeric variable "y" and a categorical variable "group3" with three groups (A, B, C).
+Cases with missing values should be excluded using listwise deletion.
+
+Please generate Python code to perform a one-way ANOVA comparing the three groups.
+Report group means, standard deviations, sample sizes (N),
+the F statistic, degrees of freedom, and the p-value.
+Do not perform any post hoc tests.
+Do not include any file upload code.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre> To perform a one-way ANOVA in Python, the most efficient approach is using the `pandas` library for data manipulation and `scipy.stats` for the statistical test.
+
+The following code performs listwise deletion, calculates descriptive statistics for each group, and executes the ANOVA.
+
+```python
+import pandas as pd
+from scipy import stats
+
+# 1. Load the dataset
+df = pd.read_csv('DS_B_master_dirty.csv')
+
+# 2. Listwise deletion for the variables of interest
+df_clean = df[['y', 'group3']].dropna()
+
+# 3. Calculate descriptive statistics (Mean, SD, N)
+desc_stats = df_clean.groupby('group3')['y'].agg(['mean', 'std', 'count'])
+print("--- Group Descriptive Statistics ---")
+print(desc_stats)
+print("\n")
+
+# 4. Prepare data for ANOVA
+# Extract the 'y' values for each category in 'group3'
+groups = [group['y'].values for name, group in df_clean.groupby('group3')]
+
+# 5. Perform One-Way ANOVA
+f_stat, p_value = stats.f_oneway(*groups)
+
+# 6. Calculate Degrees of Freedom
+# df_between = k - 1
+# df_within = N - k
+k = len(desc_stats)
+n_total = len(df_clean)
+df_between = k - 1
+df_within = n_total - k
+
+# 7. Report Results
+print("--- One-Way ANOVA Results ---")
+print(f"F-statistic: {f_stat:.4f}")
+print(f"Degrees of Freedom: ({df_between}, {df_within})")
+print(f"p-value:     {p_value:.4f}")
+
+```
+
+### Key Components of the Analysis
+
+* **Listwise Deletion:** The `.dropna()` method ensures that any row missing either the dependent variable () or the group assignment is removed before calculation.
+* **-Statistic:** This represents the ratio of variance between the groups to the variance within the groups.
+* **Degrees of Freedom:**
+* **Between-groups ():** Calculated as  (where  is the number of groups).
+* **Within-groups ():** Calculated as  (where  is the total sample size).
+
+
+
+---
+
+Would you like me to help you interpret these results once you run the code, or would you like to add a visualization like a boxplot to see the distribution of the groups?</pre></td></tr><tr><td>AI-Generated Code</td><td><pre>import pandas as pd
+from scipy import stats
+
+# 1. Load the dataset
+df = pd.read_csv('DS_B_master_dirty.csv')
+
+# 2. Listwise deletion for the variables of interest
+df_clean = df[['y', 'group3']].dropna()
+
+# 3. Calculate descriptive statistics (Mean, SD, N)
+desc_stats = df_clean.groupby('group3')['y'].agg(['mean', 'std', 'count'])
+print("--- Group Descriptive Statistics ---")
+print(desc_stats)
+print("\n")
+
+# 4. Prepare data for ANOVA
+# Extract the 'y' values for each category in 'group3'
+groups = [group['y'].values for name, group in df_clean.groupby('group3')]
+
+# 5. Perform One-Way ANOVA
+f_stat, p_value = stats.f_oneway(*groups)
+
+# 6. Calculate Degrees of Freedom
+# df_between = k - 1
+# df_within = N - k
+k = len(desc_stats)
+n_total = len(df_clean)
+df_between = k - 1
+df_within = n_total - k
+
+# 7. Report Results
+print("--- One-Way ANOVA Results ---")
+print(f"F-statistic: {f_stat:.4f}")
+print(f"Degrees of Freedom: ({df_between}, {df_within})")
+print(f"p-value:     {p_value:.4f}")</pre></td></tr><tr><td>Code Output</td><td><pre>--- Group Descriptive Statistics ---
+            mean        std  count
+group3                            
+A        73.7500   6.406206     20
+B        74.8500   2.539685     20
+C       118.2625  22.126646     80
+
+
+--- One-Way ANOVA Results ---
+F-statistic: 76.1935
+Degrees of Freedom: (2, 117)
+p-value:     0.0000
+</pre></td></tr></table></div><div class="footer"><a href="../index.html">Back to index</a></div>
+</body>
+</html>

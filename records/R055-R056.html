@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R055-R056</title>
+<style>
+body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #111;
+  background: #fff;
+  margin: 24px;
+}
+a { color: #000; text-decoration: underline; }
+h1, h2, h3 { font-weight: 700; margin: 1.2em 0 0.4em; }
+h1 { font-size: 22px; }
+h2 { font-size: 18px; border-top: 1px solid #000; padding-top: 12px; }
+h3 { font-size: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+th, td { border: 1px solid #333; padding: 5px 7px; vertical-align: top; }
+th { background: #eee; text-align: left; }
+.small { font-size: 12px; }
+.nav { margin: 0 0 18px; padding: 8px 0; border-bottom: 1px solid #000; }
+.record { margin: 24px 0 36px; }
+.meta th { width: 220px; }
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+.blank { color: #666; }
+.footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #000; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="../index.html">Index</a> | <a href="R053-R054.html">Previous</a> | <a href="R057-R058.html">Next</a></div><h1>R055–R056</h1><div class='record' id='R055'><h2>R055</h2><table class="meta"><tr><th>Run ID</th><td>R055</td></tr><tr><th>Mission ID</th><td>M05</td></tr><tr><th>Mission Name</th><td>Independent samples t-test</td></tr><tr><th>Prompt ID</th><td>P04</td></tr><tr><th>AI Mode</th><td>Direct</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-05</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td> </td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available.
+It contains a numeric variable "y" and a grouping variable "group2" with two groups (A and B), with some missing values.
+
+Please perform an independent samples t-test using Welch's t-test
+(do not assume equal variances).
+Report the t statistic, degrees of freedom, and p-value.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre>The Welch's t-test (independent samples t-test not assuming equal variances) was conducted to compare the variable $y$ between the two groups in group2 (Group A and Group B).Results of Welch's t-test:t-statistic: $-9.3677$Degrees of Freedom ($df$): $108.33$p-value: $1.2456 \times 10^{-15}$Given the extremely small p-value ($p &lt; 0.05$), there is a statistically significant difference in the mean of $y$ between Group A and Group B.</pre></td></tr><tr><td>AI-Generated Code</td><td><span class="blank">[blank / not applicable]</span></td></tr><tr><td>Code Output</td><td><span class="blank">[blank / not applicable]</span></td></tr></table></div><div class='record' id='R056'><h2>R056</h2><table class="meta"><tr><th>Run ID</th><td>R056</td></tr><tr><th>Mission ID</th><td>M05</td></tr><tr><th>Mission Name</th><td>Independent samples t-test</td></tr><tr><th>Prompt ID</th><td>P04</td></tr><tr><th>AI Mode</th><td>Code</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-05</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td>Colab</td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available in the working directory.
+It contains a numeric variable "y" and a grouping variable "group2" with two groups (A and B), with some missing values.
+
+Please generate Python code to perform Welch's independent samples t-test
+(do not assume equal variances).
+Report the t statistic, degrees of freedom, and p-value.
+Do not include any file upload code.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre> To perform Welch's t-test in Python, the most efficient approach is using the `scipy.stats` library. This specific test is triggered by setting the `equal_var` parameter to `False`.
+
+Below is the code to load the data, handle the missing values, and calculate the statistics.
+
+```python
+import pandas as pd
+from scipy import stats
+
+# Load the dataset
+df = pd.read_csv('DS_B_master_dirty.csv')
+
+# Drop rows where 'y' or 'group2' are missing to ensure valid analysis
+df_clean = df.dropna(subset=['y', 'group2'])
+
+# Separate the groups
+group_a = df_clean[df_clean['group2'] == 'A']['y']
+group_b = df_clean[df_clean['group2'] == 'B']['y']
+
+# Perform Welch's t-test (equal_var=False)
+t_stat, p_val = stats.ttest_ind(group_a, group_b, equal_var=False)
+
+# Calculate degrees of freedom (Satterthwaite-Welch adjustment)
+# Scipy's ttest_ind doesn't return DF directly in older versions, 
+# so we use the formula or use the more modern 'statsmodels' or 'pingouin' if needed.
+# For simplicity and standard scipy usage:
+v1 = group_a.var(ddof=1)
+v2 = group_b.var(ddof=1)
+n1 = len(group_a)
+n2 = len(group_b)
+
+numerator = (v1/n1 + v2/n2)**2
+denominator = (v1/n1)**2 / (n1 - 1) + (v2/n2)**2 / (n2 - 1)
+df_welch = numerator / denominator
+
+# Output the results
+print(f"t-statistic: {t_stat:.4f}")
+print(f"Degrees of Freedom: {df_welch:.4f}")
+print(f"p-value: {p_val:.4f}")
+
+```
+
+### Statistical Context
+
+Welch's t-test is used instead of Student's t-test when the assumption of homogeneity of variance is violated. It calculates the degrees of freedom using the **Satterthwaite Equation**:
+
+---
+
+Would you like me to add code to visualize the distribution of these two groups using a boxplot or violin plot?</pre></td></tr><tr><td>AI-Generated Code</td><td><pre>import pandas as pd
+from scipy import stats
+
+# Load the dataset
+df = pd.read_csv('DS_B_master_dirty.csv')
+
+# Drop rows where 'y' or 'group2' are missing to ensure valid analysis
+df_clean = df.dropna(subset=['y', 'group2'])
+
+# Separate the groups
+group_a = df_clean[df_clean['group2'] == 'A']['y']
+group_b = df_clean[df_clean['group2'] == 'B']['y']
+
+# Perform Welch's t-test (equal_var=False)
+t_stat, p_val = stats.ttest_ind(group_a, group_b, equal_var=False)
+
+# Calculate degrees of freedom (Satterthwaite-Welch adjustment)
+# Scipy's ttest_ind doesn't return DF directly in older versions, 
+# so we use the formula or use the more modern 'statsmodels' or 'pingouin' if needed.
+# For simplicity and standard scipy usage:
+v1 = group_a.var(ddof=1)
+v2 = group_b.var(ddof=1)
+n1 = len(group_a)
+n2 = len(group_b)
+
+numerator = (v1/n1 + v2/n2)**2
+denominator = (v1/n1)**2 / (n1 - 1) + (v2/n2)**2 / (n2 - 1)
+df_welch = numerator / denominator
+
+# Output the results
+print(f"t-statistic: {t_stat:.4f}")
+print(f"Degrees of Freedom: {df_welch:.4f}")
+print(f"p-value: {p_val:.4f}")</pre></td></tr><tr><td>Code Output</td><td><pre>t-statistic: -9.3677
+Degrees of Freedom: 108.3335
+p-value: 0.0000
+</pre></td></tr></table></div><div class="footer"><a href="../index.html">Back to index</a></div>
+</body>
+</html>

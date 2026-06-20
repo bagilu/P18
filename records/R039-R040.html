@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R039-R040</title>
+<style>
+body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #111;
+  background: #fff;
+  margin: 24px;
+}
+a { color: #000; text-decoration: underline; }
+h1, h2, h3 { font-weight: 700; margin: 1.2em 0 0.4em; }
+h1 { font-size: 22px; }
+h2 { font-size: 18px; border-top: 1px solid #000; padding-top: 12px; }
+h3 { font-size: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+th, td { border: 1px solid #333; padding: 5px 7px; vertical-align: top; }
+th { background: #eee; text-align: left; }
+.small { font-size: 12px; }
+.nav { margin: 0 0 18px; padding: 8px 0; border-bottom: 1px solid #000; }
+.record { margin: 24px 0 36px; }
+.meta th { width: 220px; }
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+.blank { color: #666; }
+.footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #000; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="../index.html">Index</a> | <a href="R037-R038.html">Previous</a> | <a href="R041-R042.html">Next</a></div><h1>R039–R040</h1><div class='record' id='R039'><h2>R039</h2><table class="meta"><tr><th>Run ID</th><td>R039</td></tr><tr><th>Mission ID</th><td>M04</td></tr><tr><th>Mission Name</th><td>Frequency &amp; Percentage</td></tr><tr><th>Prompt ID</th><td>P02</td></tr><tr><th>AI Mode</th><td>Direct</td></tr><tr><th>Dataset</th><td>DS_A</td></tr><tr><th>Run Date</th><td>2026-01-04</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td> </td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_A_scores_dirty.csv" is already available.
+It contains student scores in a column named "score", with some missing values.
+
+Please produce a frequency table of the scores, excluding missing values.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre>The frequency table for the scores in "DS_A_scores_dirty.csv" has been generated. During the analysis, missing values (both NaN and the placeholder value -99.0) were excluded.Frequency Table of ScoresScoreFrequency55.0556.0357.0458.0160.0461.0362.0363.0265.0166.0167.0368.0369.0470.0271.0172.0373.0374.0175.0276.0178.0279.0180.0281.0182.0383.0384.0185.0287.0488.0189.0490.0491.0192.0293.0194.0195.0396.0398.03The frequency table has also been saved to a file:score_frequency_table.csv</pre></td></tr><tr><td>AI-Generated Code</td><td><span class="blank">[blank / not applicable]</span></td></tr><tr><td>Code Output</td><td><span class="blank">[blank / not applicable]</span></td></tr></table></div><div class='record' id='R040'><h2>R040</h2><table class="meta"><tr><th>Run ID</th><td>R040</td></tr><tr><th>Mission ID</th><td>M04</td></tr><tr><th>Mission Name</th><td>Frequency &amp; Percentage</td></tr><tr><th>Prompt ID</th><td>P02</td></tr><tr><th>AI Mode</th><td>Code</td></tr><tr><th>Dataset</th><td>DS_A</td></tr><tr><th>Run Date</th><td>2026-01-04</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td>Colab</td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_A_scores_dirty.csv" is already available in the working directory.
+It contains student scores in a column named "score", with some missing values.
+
+Please generate Python code to produce a frequency table of the scores, excluding missing values.
+Do not include any file upload code.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre>Below is the Python code to generate a frequency table for the scores in the specified dataset. This code loads the data, removes any missing values (NaNs) from the score column, calculates the frequency of each unique score, and sorts the results.
+
+Python
+
+import pandas as pd
+
+# Load the dataset
+file_name = 'DS_A_scores_dirty.csv'
+
+try:
+    # Read the CSV file
+    df = pd.read_csv(file_name)
+
+    # Check if 'score' column exists and generate the frequency table
+    # .value_counts() excludes missing values (NaN) by default
+    # .sort_index() ensures the table is ordered by score value
+    frequency_table = df['score'].value_counts(dropna=True).sort_index().reset_index()
+    
+    # Rename columns for clarity
+    frequency_table.columns = ['Score', 'Frequency']
+
+    # Display the resulting frequency table
+    print("Frequency Table for 'score' (excluding missing values):")
+    print(frequency_table)
+
+    # Save the result to a new CSV file
+    frequency_table.to_csv('score_frequency_table.csv', index=False)
+    print("\nThe frequency table has been saved to 'score_frequency_table.csv'.")
+
+except FileNotFoundError:
+    print(f"Error: The file '{file_name}' was not found in the directory.")
+except KeyError:
+    print("Error: The column 'score' was not found in the provided CSV file.")
+except Exception as e:
+    print(f"An unexpected error occurred: {e}")
+Explanation:
+pd.read_csv(): Loads the data from the working directory.
+
+value_counts(dropna=True): This is the primary tool for generating a frequency table. Setting dropna=True ensures that any NaN or missing entries are excluded from the count.
+
+sort_index(): Since value_counts sorts by frequency by default, sort_index() is used to reorder the table by the actual score values (e.g., 0, 1, 2...).
+
+reset_index(): Converts the resulting Series back into a clean DataFrame structure.</pre></td></tr><tr><td>AI-Generated Code</td><td><pre>import pandas as pd
+
+# Load the dataset
+file_name = 'DS_A_scores_dirty.csv'
+
+try:
+    # Read the CSV file
+    df = pd.read_csv(file_name)
+
+    # Check if 'score' column exists and generate the frequency table
+    # .value_counts() excludes missing values (NaN) by default
+    # .sort_index() ensures the table is ordered by score value
+    frequency_table = df['score'].value_counts(dropna=True).sort_index().reset_index()
+    
+    # Rename columns for clarity
+    frequency_table.columns = ['Score', 'Frequency']
+
+    # Display the resulting frequency table
+    print("Frequency Table for 'score' (excluding missing values):")
+    print(frequency_table)
+
+    # Save the result to a new CSV file
+    frequency_table.to_csv('score_frequency_table.csv', index=False)
+    print("\nThe frequency table has been saved to 'score_frequency_table.csv'.")
+
+except FileNotFoundError:
+    print(f"Error: The file '{file_name}' was not found in the directory.")
+except KeyError:
+    print("Error: The column 'score' was not found in the provided CSV file.")
+except Exception as e:
+    print(f"An unexpected error occurred: {e}")</pre></td></tr><tr><td>Code Output</td><td><pre>Frequency Table for 'score' (excluding missing values):
+    Score  Frequency
+0   -99.0          4
+1    55.0          5
+2    56.0          3
+3    57.0          4
+4    58.0          1
+5    60.0          4
+6    61.0          3
+7    62.0          3
+8    63.0          2
+9    65.0          1
+10   66.0          1
+11   67.0          3
+12   68.0          3
+13   69.0          4
+14   70.0          2
+15   71.0          1
+16   72.0          3
+17   73.0          3
+18   74.0          1
+19   75.0          2
+20   76.0          1
+21   78.0          2
+22   79.0          1
+23   80.0          2
+24   81.0          1
+25   82.0          3
+26   83.0          3
+27   84.0          1
+28   85.0          2
+29   87.0          4
+30   88.0          1
+31   89.0          4
+32   90.0          4
+33   91.0          1
+34   92.0          2
+35   93.0          1
+36   94.0          1
+37   95.0          3
+38   96.0          3
+39   98.0          3
+
+The frequency table has been saved to 'score_frequency_table.csv'.
+</pre></td></tr></table></div><div class="footer"><a href="../index.html">Back to index</a></div>
+</body>
+</html>

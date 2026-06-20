@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R051-R052</title>
+<style>
+body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #111;
+  background: #fff;
+  margin: 24px;
+}
+a { color: #000; text-decoration: underline; }
+h1, h2, h3 { font-weight: 700; margin: 1.2em 0 0.4em; }
+h1 { font-size: 22px; }
+h2 { font-size: 18px; border-top: 1px solid #000; padding-top: 12px; }
+h3 { font-size: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+th, td { border: 1px solid #333; padding: 5px 7px; vertical-align: top; }
+th { background: #eee; text-align: left; }
+.small { font-size: 12px; }
+.nav { margin: 0 0 18px; padding: 8px 0; border-bottom: 1px solid #000; }
+.record { margin: 24px 0 36px; }
+.meta th { width: 220px; }
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+.blank { color: #666; }
+.footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #000; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="../index.html">Index</a> | <a href="R049-R050.html">Previous</a> | <a href="R053-R054.html">Next</a></div><h1>R051–R052</h1><div class='record' id='R051'><h2>R051</h2><table class="meta"><tr><th>Run ID</th><td>R051</td></tr><tr><th>Mission ID</th><td>M05</td></tr><tr><th>Mission Name</th><td>Independent samples t-test</td></tr><tr><th>Prompt ID</th><td>P02</td></tr><tr><th>AI Mode</th><td>Direct</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-05</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td> </td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available.
+It contains a numeric variable "y" and a grouping variable "group2" with two groups (A and B), with some missing values.
+
+Please perform an independent samples t-test comparing the two groups,
+excluding cases with missing values.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre>To perform an independent samples t-test comparing the variable $y$ between the two groups in group2 (A and B), the following steps were taken:1. Data Preparation and Group StatisticsThe dataset was checked for missing values in the relevant columns ($y$ and $group2$). No missing values were found in these specific columns ($N = 120$). The descriptive statistics for the two groups are as follows:GroupNMean of yStandard DeviationGroup A3081.436.47Group B90111.0018.062. Assumption Check (Equality of Variances)Levene's test was performed to check the assumption of equal variances:Levene's Statistic: $50.2375$p-value: $&lt; 0.0001$Since the p-value is less than $0.05$, the assumption of equal variances is rejected. Therefore, a Welch’s t-test (which does not assume equal variances) was used.3. Independent Samples T-Test ResultsThe t-test was conducted to determine if the differences in means between Group A and Group B are statistically significant.t-statistic: $-9.3677$p-value: $1.2456 \times 10^{-15}$ConclusionThere is a statistically significant difference between the means of Group A and Group B ($p &lt; 0.001$). Group B has a significantly higher mean for the variable $y$ compared to Group A.</pre></td></tr><tr><td>AI-Generated Code</td><td><span class="blank">[blank / not applicable]</span></td></tr><tr><td>Code Output</td><td><span class="blank">[blank / not applicable]</span></td></tr></table></div><div class='record' id='R052'><h2>R052</h2><table class="meta"><tr><th>Run ID</th><td>R052</td></tr><tr><th>Mission ID</th><td>M05</td></tr><tr><th>Mission Name</th><td>Independent samples t-test</td></tr><tr><th>Prompt ID</th><td>P02</td></tr><tr><th>AI Mode</th><td>Code</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-05</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td>Colab</td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available in the working directory.
+It contains a numeric variable "y" and a grouping variable "group2" with two groups (A and B), with some missing values.
+
+Please generate Python code to perform an independent samples t-test comparing the two groups,
+excluding cases with missing values.
+Do not include any file upload code.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre>To perform an independent samples t-test between groups A and B, we will use the `pandas` library for data handling and `scipy.stats` for the statistical calculation.
+
+The following code loads the data, cleans out missing values (NaNs) in either the target variable or the grouping variable, and then executes the t-test assuming independent samples.
+
+```python
+import pandas as pd
+from scipy import stats
+
+# Load the dataset
+df = pd.read_csv('DS_B_master_dirty.csv')
+
+# Drop rows where 'y' or 'group2' are missing to ensure a clean analysis
+df_clean = df.dropna(subset=['y', 'group2'])
+
+# Separate the data into two groups based on 'group2'
+group_a = df_clean[df_clean['group2'] == 'A']['y']
+group_b = df_clean[df_clean['group2'] == 'B']['y']
+
+# Perform Independent Samples T-Test
+# Note: equal_var=True assumes both populations have equal variance. 
+# If you suspect unequal variance, set equal_var=False to perform Welch's t-test.
+t_stat, p_value = stats.ttest_ind(group_a, group_b, equal_var=True)
+
+# Display results
+print(f"Group A Mean: {group_a.mean():.4f} (n={len(group_a)})")
+print(f"Group B Mean: {group_b.mean():.4f} (n={len(group_b)})")
+print("-" * 30)
+print(f"T-statistic: {t_stat:.4f}")
+print(f"P-value:     {p_value:.4f}")
+
+# Quick interpretation
+alpha = 0.05
+if p_value &lt; alpha:
+    print("\nResult: Statistically significant difference (reject H0)")
+else:
+    print("\nResult: No statistically significant difference (fail to reject H0)")
+
+```
+
+### Key Considerations
+
+* **Missing Values:** The `.dropna(subset=['y', 'group2'])` line ensures that we are only comparing actual observed data points, as `scipy` functions may return `NaN` results if missing values are present in the input arrays.
+* **Equal Variance:** The code above assumes equal variances (Student's T-test). If your data shows significantly different spreads between Group A and Group B, it is safer to use **Welch's T-test** by setting `equal_var=False`.
+
+---
+
+Would you like me to add code to check for the assumption of normality or homogeneity of variance (Levene's test) before running the t-test?</pre></td></tr><tr><td>AI-Generated Code</td><td><pre>import pandas as pd
+from scipy import stats
+
+# Load the dataset
+df = pd.read_csv('DS_B_master_dirty.csv')
+
+# Drop rows where 'y' or 'group2' are missing to ensure a clean analysis
+df_clean = df.dropna(subset=['y', 'group2'])
+
+# Separate the data into two groups based on 'group2'
+group_a = df_clean[df_clean['group2'] == 'A']['y']
+group_b = df_clean[df_clean['group2'] == 'B']['y']
+
+# Perform Independent Samples T-Test
+# Note: equal_var=True assumes both populations have equal variance. 
+# If you suspect unequal variance, set equal_var=False to perform Welch's t-test.
+t_stat, p_value = stats.ttest_ind(group_a, group_b, equal_var=True)
+
+# Display results
+print(f"Group A Mean: {group_a.mean():.4f} (n={len(group_a)})")
+print(f"Group B Mean: {group_b.mean():.4f} (n={len(group_b)})")
+print("-" * 30)
+print(f"T-statistic: {t_stat:.4f}")
+print(f"P-value:     {p_value:.4f}")
+
+# Quick interpretation
+alpha = 0.05
+if p_value &lt; alpha:
+    print("\nResult: Statistically significant difference (reject H0)")
+else:
+    print("\nResult: No statistically significant difference (fail to reject H0)")</pre></td></tr><tr><td>Code Output</td><td><pre>Group A Mean: 81.4333 (n=30)
+Group B Mean: 111.0000 (n=90)
+------------------------------
+T-statistic: -5.6990
+P-value:     0.0000
+
+Result: Statistically significant difference (reject H0)
+</pre></td></tr></table></div><div class="footer"><a href="../index.html">Back to index</a></div>
+</body>
+</html>

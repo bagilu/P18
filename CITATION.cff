@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "P18 Research Record Archive"
+message: "If you use these materials, please cite the archived Zenodo DOI associated with the relevant GitHub release."
+type: dataset
+authors:
+  - family-names: Lin
+    given-names: C. M.
+version: 1.0.0
+date-released: 2026-06-20

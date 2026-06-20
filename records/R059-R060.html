@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R059-R060</title>
+<style>
+body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #111;
+  background: #fff;
+  margin: 24px;
+}
+a { color: #000; text-decoration: underline; }
+h1, h2, h3 { font-weight: 700; margin: 1.2em 0 0.4em; }
+h1 { font-size: 22px; }
+h2 { font-size: 18px; border-top: 1px solid #000; padding-top: 12px; }
+h3 { font-size: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+th, td { border: 1px solid #333; padding: 5px 7px; vertical-align: top; }
+th { background: #eee; text-align: left; }
+.small { font-size: 12px; }
+.nav { margin: 0 0 18px; padding: 8px 0; border-bottom: 1px solid #000; }
+.record { margin: 24px 0 36px; }
+.meta th { width: 220px; }
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+.blank { color: #666; }
+.footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #000; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="../index.html">Index</a> | <a href="R057-R058.html">Previous</a> | <a href="R061-R062.html">Next</a></div><h1>R059–R060</h1><div class='record' id='R059'><h2>R059</h2><table class="meta"><tr><th>Run ID</th><td>R059</td></tr><tr><th>Mission ID</th><td>M05</td></tr><tr><th>Mission Name</th><td>Independent samples t-test</td></tr><tr><th>Prompt ID</th><td>P06</td></tr><tr><th>AI Mode</th><td>Direct</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-05</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td> </td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available.
+It contains a numeric variable "y" and a grouping variable "group2" with two groups (A and B).
+Cases with missing values should be excluded using listwise deletion.
+
+Please perform a two-tailed independent samples t-test using Welch's method
+(do not assume equal variances).
+Report group means, standard deviations, sample sizes (N),
+the t statistic, degrees of freedom, and the p-value.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre> Based on the Welch's independent samples t-test (which does not assume equal variances) and applying listwise deletion for missing values, the results are as follows:Group StatisticsGroupNMeanStandard DeviationGroup A29$81.76$$5.74$Group B90$111.00$$28.13$Welch's T-Test Resultst-statistic ($t$): $-9.28$Degrees of Freedom ($df$): $107.78$p-value: $&lt; 0.001$ ($2.07 \times 10^{-15}$)Summary:There is a statistically significant difference in the variable y between Group A and Group B ($t(107.78) = -9.28$, $p &lt; 0.001$). Group B exhibits a significantly higher mean ($M = 111.00$) compared to Group A ($M = 81.76$).</pre></td></tr><tr><td>AI-Generated Code</td><td><span class="blank">[blank / not applicable]</span></td></tr><tr><td>Code Output</td><td><span class="blank">[blank / not applicable]</span></td></tr></table></div><div class='record' id='R060'><h2>R060</h2><table class="meta"><tr><th>Run ID</th><td>R060</td></tr><tr><th>Mission ID</th><td>M05</td></tr><tr><th>Mission Name</th><td>Independent samples t-test</td></tr><tr><th>Prompt ID</th><td>P06</td></tr><tr><th>AI Mode</th><td>Code</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-05</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td>Colab</td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available in the working directory.
+It contains a numeric variable "y" and a grouping variable "group2" with two groups (A and B).
+Cases with missing values should be excluded using listwise deletion.
+
+Please generate Python code to perform a two-tailed independent samples t-test using Welch's method
+(do not assume equal variances).
+Report group means, standard deviations, sample sizes (N),
+the t statistic, degrees of freedom, and the p-value.
+Do not include any file upload code.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre> Below is the Python code to perform the requested statistical analysis.The script uses pandas for data handling and scipy.stats to execute Welch's t-test. It includes listwise deletion for missing values and calculates the group-specific means, standard deviations, and sample sizes before performing the test.Pythonimport pandas as pd
+from scipy import stats
+import numpy as np
+
+# 1. Load the dataset
+# The file is expected to be in the same directory as this script
+try:
+    df = pd.read_csv('DS_B_master_dirty.csv')
+except FileNotFoundError:
+    print("Error: The file 'DS_B_master_dirty.csv' was not found.")
+    df = None
+
+if df is not None:
+    # 2. Data Cleaning: Listwise deletion of missing values in 'y' and 'group2'
+    df_clean = df[['y', 'group2']].dropna()
+
+    # 3. Define groups
+    group_a = df_clean[df_clean['group2'] == 'A']['y']
+    group_b = df_clean[df_clean['group2'] == 'B']['y']
+
+    # 4. Calculate descriptive statistics
+    n_a, n_b = len(group_a), len(group_b)
+    mean_a, mean_b = group_a.mean(), group_b.mean()
+    std_a, std_b = group_a.std(), group_b.std()
+    var_a, var_b = group_a.var(), group_b.var()
+
+    # 5. Perform Welch's t-test (Two-tailed, unequal variances)
+    # equal_var=False specifies Welch's t-test
+    t_stat, p_val = stats.ttest_ind(group_a, group_b, equal_var=False)
+
+    # 6. Calculate Degrees of Freedom (Welch-Satterthwaite equation)
+    df_welch = (var_a/n_a + var_b/n_b)**2 / (
+        ((var_a/n_a)**2 / (n_a - 1)) + ((var_b/n_b)**2 / (n_b - 1))
+    )
+
+    # 7. Report Results
+    print("--- Descriptive Statistics ---")
+    print(f"Group A (n={n_a}): Mean = {mean_a:.4f}, SD = {std_a:.4f}")
+    print(f"Group B (n={n_b}): Mean = {mean_b:.4f}, SD = {std_b:.4f}")
+
+    print("\n--- Welch's Independent Samples T-Test (Two-Tailed) ---")
+    print(f"t-statistic         : {t_stat:.4f}")
+    print(f"Degrees of Freedom  : {df_welch:.4f}")
+    print(f"p-value             : {p_val:.4f}")
+    
+    if p_val &lt; 0.05:
+        print("\nResult: The difference between means is statistically significant (p &lt; 0.05).")
+    else:
+        print("\nResult: The difference between means is not statistically significant (p &gt;= 0.05).")
+Explanation of the Steps:Missing Value Handling: We use .dropna() on the subset of relevant columns (y and group2) to ensure listwise deletion of any case missing either the dependent or the grouping variable.Welch's Method: By setting equal_var=False in scipy.stats.ttest_ind, the function applies Welch's t-test, which does not assume the two groups have equal population variances.Degrees of Freedom: While ttest_ind calculates this internally to find the p-value, the code explicitly calculates the Welch-Satterthwaite degrees of freedom for reporting purposes.Reporting: The code prints the group means, standard deviations, sample sizes ($N$), $t$-statistic, degrees of freedom, and the $p$-value as requested.</pre></td></tr><tr><td>AI-Generated Code</td><td><pre>import pandas as pd
+from scipy import stats
+import numpy as np
+
+# 1. Load the dataset
+# The file is expected to be in the same directory as this script
+try:
+    df = pd.read_csv('DS_B_master_dirty.csv')
+except FileNotFoundError:
+    print("Error: The file 'DS_B_master_dirty.csv' was not found.")
+    df = None
+
+if df is not None:
+    # 2. Data Cleaning: Listwise deletion of missing values in 'y' and 'group2'
+    df_clean = df[['y', 'group2']].dropna()
+
+    # 3. Define groups
+    group_a = df_clean[df_clean['group2'] == 'A']['y']
+    group_b = df_clean[df_clean['group2'] == 'B']['y']
+
+    # 4. Calculate descriptive statistics
+    n_a, n_b = len(group_a), len(group_b)
+    mean_a, mean_b = group_a.mean(), group_b.mean()
+    std_a, std_b = group_a.std(), group_b.std()
+    var_a, var_b = group_a.var(), group_b.var()
+
+    # 5. Perform Welch's t-test (Two-tailed, unequal variances)
+    # equal_var=False specifies Welch's t-test
+    t_stat, p_val = stats.ttest_ind(group_a, group_b, equal_var=False)
+
+    # 6. Calculate Degrees of Freedom (Welch-Satterthwaite equation)
+    df_welch = (var_a/n_a + var_b/n_b)**2 / (
+        ((var_a/n_a)**2 / (n_a - 1)) + ((var_b/n_b)**2 / (n_b - 1))
+    )
+
+    # 7. Report Results
+    print("--- Descriptive Statistics ---")
+    print(f"Group A (n={n_a}): Mean = {mean_a:.4f}, SD = {std_a:.4f}")
+    print(f"Group B (n={n_b}): Mean = {mean_b:.4f}, SD = {std_b:.4f}")
+
+    print("\n--- Welch's Independent Samples T-Test (Two-Tailed) ---")
+    print(f"t-statistic         : {t_stat:.4f}")
+    print(f"Degrees of Freedom  : {df_welch:.4f}")
+    print(f"p-value             : {p_val:.4f}")
+    
+    if p_val &lt; 0.05:
+        print("\nResult: The difference between means is statistically significant (p &lt; 0.05).")
+    else:
+        print("\nResult: The difference between means is not statistically significant (p &gt;= 0.05).")</pre></td></tr><tr><td>Code Output</td><td><pre>--- Descriptive Statistics ---
+Group A (n=30): Mean = 81.4333, SD = 5.9171
+Group B (n=90): Mean = 111.0000, SD = 28.1341
+
+--- Welch's Independent Samples T-Test (Two-Tailed) ---
+t-statistic         : -9.3677
+Degrees of Freedom  : 108.3335
+p-value             : 0.0000
+
+Result: The difference between means is statistically significant (p &lt; 0.05).
+</pre></td></tr></table></div><div class="footer"><a href="../index.html">Back to index</a></div>
+</body>
+</html>

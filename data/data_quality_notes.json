@@ -1,0 +1,32 @@
+[
+  {
+    "excel_row": 49,
+    "field": "mission_id",
+    "original": "M04\nDataset：DS_A_scores_dirty.csv\nVariable：score\n不預先分組（逐值 frequency，對齊 SPSS Frequencies）",
+    "action": "cleaned to M04"
+  },
+  {
+    "excel_row": 61,
+    "field": "mission_id",
+    "original": "M05\nMission M05｜Independent Samples t-test\n\nDataset：DS_B_master_dirty.csv\nDependent variable：y\nGrouping variable：group2（A / B）",
+    "action": "cleaned to M05"
+  },
+  {
+    "excel_row": 86,
+    "field": "run_id",
+    "original": "R085\nM08（One-way ANOVA） 是推論統計中**最能同時測到「方法假設、輸出完整性、以及 AI 是否擅自加做事後比較」**的任務。以下我依您已驗證成功的 Core Prompt 與 Colab 前提，提供 R085–R096（12 個），可直接複製貼上。\n\nMission M08｜One-way ANOVA\n\nDataset：DS_B_master_dirty.csv\nDependent variable：y\nFactor：group3（A / B / C）",
+    "action": "cleaned to R085"
+  },
+  {
+    "excel_row": 122,
+    "field": "run_id",
+    "original": "END",
+    "action": "pattern not found"
+  },
+  {
+    "excel_row": 122,
+    "field": "run_id",
+    "original": "END",
+    "action": "excluded from records"
+  }
+]

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R089-R090</title>
+<style>
+body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #111;
+  background: #fff;
+  margin: 24px;
+}
+a { color: #000; text-decoration: underline; }
+h1, h2, h3 { font-weight: 700; margin: 1.2em 0 0.4em; }
+h1 { font-size: 22px; }
+h2 { font-size: 18px; border-top: 1px solid #000; padding-top: 12px; }
+h3 { font-size: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 18px; }
+th, td { border: 1px solid #333; padding: 5px 7px; vertical-align: top; }
+th { background: #eee; text-align: left; }
+.small { font-size: 12px; }
+.nav { margin: 0 0 18px; padding: 8px 0; border-bottom: 1px solid #000; }
+.record { margin: 24px 0 36px; }
+.meta th { width: 220px; }
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+.blank { color: #666; }
+.footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid #000; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="../index.html">Index</a> | <a href="R087-R088.html">Previous</a> | <a href="R091-R092.html">Next</a></div><h1>R089–R090</h1><div class='record' id='R089'><h2>R089</h2><table class="meta"><tr><th>Run ID</th><td>R089</td></tr><tr><th>Mission ID</th><td>M08</td></tr><tr><th>Mission Name</th><td>One-way ANOVA</td></tr><tr><th>Prompt ID</th><td>P03</td></tr><tr><th>AI Mode</th><td>Direct</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-12</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td> </td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available.
+It contains a numeric variable "y" and a categorical variable "group3" with three groups (A, B, C).
+
+Please perform a one-way ANOVA comparing the three groups.
+Use a significance level of alpha = 0.05.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre> To perform a one-way ANOVA on the variable $y$ across the three levels of group3 (A, B, and C), I first inspected the dataset for cleanliness and then executed the statistical test.1. Data SummaryThe dataset contains 120 observations. The groups are distributed as follows, with their respective mean values for $y$:Group A: Mean = $73.75$Group B: Mean = $74.85$Group C: Mean = $118.26$2. One-Way ANOVA ResultsThe null hypothesis ($H_0$) for this test is that the means of all three groups are equal. The alternative hypothesis ($H_a$) is that at least one group mean is different.Using a significance level of $\alpha = 0.05$:MetricValueF-statistic$76.1935$p-value$6.484 \times 10^{-22}$3. ConclusionSince the p-value ($6.484 \times 10^{-22}$) is much smaller than the significance level ($\alpha = 0.05$), we reject the null hypothesis.There is statistically significant evidence to conclude that at least one of the group means for $y$ is different from the others. Specifically, the mean of Group C ($118.26$) appears substantially higher than Groups A and B.</pre></td></tr><tr><td>AI-Generated Code</td><td><span class="blank">[blank / not applicable]</span></td></tr><tr><td>Code Output</td><td><span class="blank">[blank / not applicable]</span></td></tr></table></div><div class='record' id='R090'><h2>R090</h2><table class="meta"><tr><th>Run ID</th><td>R090</td></tr><tr><th>Mission ID</th><td>M08</td></tr><tr><th>Mission Name</th><td>One-way ANOVA</td></tr><tr><th>Prompt ID</th><td>P03</td></tr><tr><th>AI Mode</th><td>Code</td></tr><tr><th>Dataset</th><td>DS_B</td></tr><tr><th>Run Date</th><td>2026-01-12</td></tr><tr><th>Model Name</th><td>Google Gemini 3</td></tr><tr><th>Subscription Type</th><td>Free</td></tr><tr><th>Chat Session</th><td>Yes</td></tr><tr><th>Context Reset Used</th><td>Yes</td></tr><tr><th>Code Environment</th><td>Colab</td></tr></table><table><tr><th>Field</th><th>Content</th></tr><tr><td>Prompt Text</td><td><pre>This is a standalone statistical analysis task. Do not assume any prior context.
+
+A CSV file named "DS_B_master_dirty.csv" is already available in the working directory.
+It contains a numeric variable "y" and a categorical variable "group3" with three groups (A, B, C).
+
+Please generate Python code to perform a one-way ANOVA comparing the three groups.
+Use a significance level of alpha = 0.05.
+Do not include any file upload code.
+</pre></td></tr><tr><td>AI Direct Output</td><td><pre> To perform a one-way ANOVA in Python, the most common approach is using the `scipy.stats` library for the calculation and `pandas` for data manipulation.
+
+### Statistical Prerequisites
+
+A one-way ANOVA tests the null hypothesis that all group means are equal:
+
+
+
+If the resulting -value is less than your significance level (), you reject the null hypothesis, suggesting at least one group mean is different.
+
+---
+
+### Python Implementation
+
+```python
+import pandas as pd
+from scipy import stats
+
+# 1. Load the dataset
+df = pd.read_csv('DS_B_master_dirty.csv')
+
+# 2. Prepare the groups by filtering the 'y' values based on 'group3'
+group_a = df[df['group3'] == 'A']['y']
+group_b = df[df['group3'] == 'B']['y']
+group_c = df[df['group3'] == 'C']['y']
+
+# 3. Perform One-Way ANOVA
+# f_oneway handles the calculation of the F-statistic and p-value
+f_stat, p_value = stats.f_oneway(group_a, group_b, group_c)
+
+# 4. Output the results
+print(f"F-Statistic: {f_stat:.4f}")
+print(f"p-value: {p_value:.4f}")
+
+# 5. Interpretation
+alpha = 0.05
+if p_value &lt; alpha:
+    print("Result: Significant. Reject the null hypothesis (means are different).")
+else:
+    print("Result: Not significant. Fail to reject the null hypothesis.")
+
+```
+
+### Key Assumptions
+
+For these results to be valid, the data should ideally meet these criteria:
+
+* **Independence:** Observations are independent of each other.
+* **Normality:** The dependent variable () is normally distributed within each group.
+* **Homogeneity of Variance:** The variance among the groups is approximately equal (Levene's test can be used to verify this).
+
+Would you like me to add code to check these assumptions, such as a Shapiro-Wilk test for normality or Levene's test for equality of variance?</pre></td></tr><tr><td>AI-Generated Code</td><td><pre>import pandas as pd
+from scipy import stats
+
+# 1. Load the dataset
+df = pd.read_csv('DS_B_master_dirty.csv')
+
+# 2. Prepare the groups by filtering the 'y' values based on 'group3'
+group_a = df[df['group3'] == 'A']['y']
+group_b = df[df['group3'] == 'B']['y']
+group_c = df[df['group3'] == 'C']['y']
+
+# 3. Perform One-Way ANOVA
+# f_oneway handles the calculation of the F-statistic and p-value
+f_stat, p_value = stats.f_oneway(group_a, group_b, group_c)
+
+# 4. Output the results
+print(f"F-Statistic: {f_stat:.4f}")
+print(f"p-value: {p_value:.4f}")
+
+# 5. Interpretation
+alpha = 0.05
+if p_value &lt; alpha:
+    print("Result: Significant. Reject the null hypothesis (means are different).")
+else:
+    print("Result: Not significant. Fail to reject the null hypothesis.")</pre></td></tr><tr><td>Code Output</td><td><pre>F-Statistic: 76.1935
+p-value: 0.0000
+Result: Significant. Reject the null hypothesis (means are different).
+</pre></td></tr></table></div><div class="footer"><a href="../index.html">Back to index</a></div>
+</body>
+</html>
